@@ -89,6 +89,11 @@ handles its own dependency installation and test run automatically.
 - [Windows acceptance checklist](docs/validation/windows-checklist.md)
 - [Validation status](docs/validation/0.1.1.md)
 
-Source code and dependencies retain their respective ownership. The owner has not
-yet selected a license for this project's source. Third-party notices and license
-texts are included in generated packages; see [third-party notices](third_party/licenses/NOTICE.md).
+## License
+
+Clock's own source code is licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 Fabbryccio Cardoso.
+
+Dependencies retain their respective licenses. The build includes Clock's license
+and third-party license texts in `_internal/licenses/`; see
+[third-party notices](third_party/licenses/NOTICE.md).

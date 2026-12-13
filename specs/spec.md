@@ -237,6 +237,7 @@ clock/
 │   └── licenses/
 ├── pyproject.toml
 ├── Doxyfile
+├── LICENSE
 ├── .gitignore
 └── README.md
 ```
@@ -250,7 +251,7 @@ Suggested responsibilities:
 - **`requirements/`:** files with pinned versions for runtime, development/testing, and packaging, including transitive dependencies needed to reproduce the environment. Files may reference each other to avoid conflicting declarations. The exact Python version and external tools, such as Inno Setup and Doxygen, must be documented in `docs/development.md` and checked by the commands that use them.
 - **`pyproject.toml`:** package metadata and Python tool configuration. Compatibility ranges declared here do not replace exact versions pinned for build environments.
 - **`docs/` and `Doxyfile`:** detailed development instructions and code documentation generation configuration. `docs/validation/` must hold validation and measurement reports associated with the tested version and environment. The README introduces the project, presents the main commands, and links to these documents.
-- **`third_party/licenses/`:** notices and license texts that must accompany distribution. The project's own license must be defined separately before publishing the application; this structure does not imply a license choice.
+- **`LICENSE` and `third_party/licenses/`:** Clock's own source code is licensed under MIT, as recorded in the root `LICENSE` file. Third-party notices and license texts remain separate. The build must include the root license as `_internal/licenses/CLOCK-LICENSE.txt` alongside the dependency licenses.
 
 Local and generated files must remain outside version control: the virtual environment in `.venv/`, intermediate files in `build/`, the application folder and final artifacts in `dist/`, generated documentation in `docs/_build/`, caches, and temporary test reports. Code, configurations, pinned versions, documentation sources, and final validation reports must be version-controlled. ZIP files, installers, and checksums are release outputs and must not be added to the source history.
 

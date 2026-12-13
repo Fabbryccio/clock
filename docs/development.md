@@ -141,5 +141,6 @@ keep generated binaries and archives outside Git source history.
 License texts for distributed components are collected during the build into
 `_internal/licenses/`. The LGPL/GPL texts in `third_party/licenses/` come from the
 upstream PySide6 v6.12.1 `LICENSES` directory. Review redistribution requirements
-and choose the project's own license before publishing; this work produces a
-local development candidate and does not publish a release.
+before publishing. Clock's own source is licensed under MIT in the root `LICENSE`
+file, copied into packages as `_internal/licenses/CLOCK-LICENSE.txt`. Dependencies
+retain their own licenses. The build workflow does not publish a release.

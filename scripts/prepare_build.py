@@ -21,6 +21,7 @@ def prepare(version: str) -> None:
     output = ROOT / "build"
     licenses = output / "licenses"
     licenses.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "LICENSE", licenses / "CLOCK-LICENSE.txt")
     app = QApplication.instance() or QApplication([])
     if not clock_icon().pixmap(256, 256).save(str(output / "clock.ico"), "ICO"):
         raise RuntimeError("Could not generate the Windows icon.")

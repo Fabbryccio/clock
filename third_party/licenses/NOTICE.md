@@ -18,6 +18,7 @@ Upstream source code and release archives:
 - Qt: https://download.qt.io/official_releases/qt/
 - PyInstaller: https://github.com/pyinstaller/pyinstaller
 
-This notice does not select a license for Clock's own source code. The project
-owner must choose that license before public distribution. This package is a
-development candidate for local validation, not a published release.
+Clock's own source code is licensed under the MIT License, copyright (c) 2026
+Fabbryccio Cardoso. Its full text is included in generated packages as
+`CLOCK-LICENSE.txt` alongside these notices. The MIT license for Clock does not
+replace or alter the separate licenses of the dependencies listed above.
