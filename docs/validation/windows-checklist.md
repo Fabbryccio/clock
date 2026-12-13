@@ -34,7 +34,8 @@ Mark each scenario PASS, FAIL, or NOT TESTED; attach screenshots or notes for fa
 
 ## Menu and settings
 
-1. Right-click the face and inspect all three menu commands.
+1. Right-click the face and inspect the settings, **Set timer**, and **Exit**
+   commands. **Cancel timer** appears only during a countdown or its notification.
 2. Move the pointer onto the menu outside the window. The frame must stay visible.
 3. Enable Always on top; place an ordinary application behind/under the clock.
    Verify topmost behavior with both visible and hidden frames. Disable and retest.
@@ -44,6 +45,9 @@ Mark each scenario PASS, FAIL, or NOT TESTED; attach screenshots or notes for fa
    the menu by keyboard. Esc closes without changing settings.
 6. Choose Exit and confirm there is no remaining Clock process or tray icon.
 7. Reopen: 320 × 320, Always on top off, and Keep frame visible off.
+
+For Timer-specific flows, use [the Timer validation report](feature-timer.md),
+including its manual sound, focus, sleep, and hibernation checks.
 
 ## System events and scaling
 

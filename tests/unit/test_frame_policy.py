@@ -25,7 +25,7 @@ def test_return_cancels_pending_hide_and_restarts_delay():
     assert not policy.evaluate(2.5, False)
 
 
-@pytest.mark.parametrize("hold", ["menu_open", "moving", "keep_visible"])
+@pytest.mark.parametrize("hold", ["menu_open", "dialog_open", "moving", "keep_visible"])
 def test_interaction_holds_frame_and_resets_delay_on_release(hold):
     policy = FramePolicy()
     setattr(policy, hold, True)

@@ -7,6 +7,19 @@ The native window frame appears while interacting and hides automatically when i
 Right-click the clock, or press **Shift+F10** while it has focus, to access
 **Always on top**, **Keep frame visible**, and **Exit**. Preferences reset on launch.
 
+Select **Set timer** to start a single countdown of 1–360 whole minutes (30 by
+default). Its remaining minutes appear below the dial center. Confirming another
+duration replaces the countdown; **Cancel timer** cancels it. Sleep and hibernation
+pause the countdown automatically, and closing Clock discards it.
+
+On completion, Clock becomes visible without taking keyboard focus. The dial
+alternates gold and white once per second while the Windows `Alarm01.wav` sound
+loops at the system's volume. Left-click the face, select **Cancel timer**, or
+minimize Clock to dismiss the alert; it also ends after 60 awake seconds.
+**Set timer** remains available during the alert: confirming a new duration stops
+the alert and starts that countdown. There is no dedicated keyboard dismissal
+shortcut. Volume and mute are controlled through Windows.
+
 ## Download for Windows 11 x64
 
 Release: [Clock v0.1.2](https://github.com/Fabbryccio/clock/releases/tag/v0.1.2).

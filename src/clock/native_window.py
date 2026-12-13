@@ -33,6 +33,8 @@ class NativeWindow:
             "SetWindowRgn": ([wintypes.HWND, wintypes.HRGN, wintypes.BOOL], ctypes.c_int),
             "SetWindowPos": ([wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int,
                               ctypes.c_int, ctypes.c_int, wintypes.UINT], wintypes.BOOL),
+            "IsIconic": ([wintypes.HWND], wintypes.BOOL),
+            "ShowWindow": ([wintypes.HWND, ctypes.c_int], wintypes.BOOL),
         }
         for name, (arguments, result) in signatures.items():
             function = getattr(self.user, name)
@@ -88,6 +90,12 @@ class NativeWindow:
         """Change Z order without activation, movement, or resizing."""
         self._check(self.user.SetWindowPos(self.handle, -1 if enabled else -2,
                                          0, 0, 0, 0, 0x0013))
+
+    def show_notification(self) -> None:
+        """Restore and raise the clock without activating it or changing geometry."""
+        if self.user.IsIconic(self.handle):
+            self.user.ShowWindow(self.handle, 4)  # SW_SHOWNOACTIVATE
+        self.set_topmost(True)
 
 
 def native_message(message: object) -> int:
