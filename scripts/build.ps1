@@ -22,7 +22,8 @@ try {
     Invoke-Checked $buildPython $installArguments
     Invoke-Checked $buildPython @('-m', 'pip', 'check')
     Invoke-Checked $buildPython @('scripts/verify_environment.py')
-    Invoke-Checked $buildPython @('-m', 'pytest', '-q')
+    # Release tests do not need persisted results; avoid cache writes in synced folders.
+    Invoke-Checked $buildPython @('-m', 'pytest', '-q', '-p', 'no:cacheprovider')
     Invoke-Checked $buildPython @('scripts/prepare_build.py', '--version', $Version)
     $env:CLOCK_VERSION = $Version
     foreach ($generatedPath in @('build/pyinstaller', '.tools/pyinstaller-cache', 'dist/clock')) {

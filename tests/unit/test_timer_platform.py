@@ -1,7 +1,8 @@
 """Windows timing and audio adapter tests without actual sound or power changes."""
 
 import ctypes
-from unittest.mock import Mock
+from pathlib import Path
+from unittest.mock import MagicMock, Mock
 import winsound
 
 import pytest
@@ -25,10 +26,11 @@ def test_awake_source_reads_windows_counter_in_seconds():
         source.now()
 
 
-def test_alarm_uses_complete_file_async_loop_and_explicit_stop(monkeypatch, tmp_path):
+def test_alarm_uses_complete_file_async_loop_and_explicit_stop(monkeypatch):
     sound = AlarmSound()
-    sound.path = tmp_path / "Alarm01.wav"
-    sound.path.write_bytes(b"test double")
+    sound.path = MagicMock(spec=Path)
+    sound.path.__str__.return_value = r"C:\Windows\Media\Alarm01.wav"
+    sound.path.is_file.return_value = True
     play = Mock()
     monkeypatch.setattr(winsound, "PlaySound", play)
     sound.start()
@@ -43,14 +45,16 @@ def test_alarm_uses_complete_file_async_loop_and_explicit_stop(monkeypatch, tmp_
     assert play.call_count == 2
 
 
-def test_missing_or_unplayable_audio_does_not_raise(monkeypatch, tmp_path):
+def test_missing_or_unplayable_audio_does_not_raise(monkeypatch):
     sound = AlarmSound()
-    sound.path = tmp_path / "missing.wav"
+    sound.path = MagicMock(spec=Path)
+    sound.path.__str__.return_value = r"C:\Windows\Media\Alarm01.wav"
+    sound.path.is_file.return_value = False
     play = Mock(side_effect=RuntimeError("Audio unavailable"))
     monkeypatch.setattr(winsound, "PlaySound", play)
     sound.start()
     play.assert_not_called()
-    sound.path.write_bytes(b"test double")
+    sound.path.is_file.return_value = True
     sound.start()
     assert not sound.playing
     sound.stop()

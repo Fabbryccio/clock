@@ -72,6 +72,11 @@ checks versions, runs tests, prepares the icon/version/license inputs, builds
 with PyInstaller, and runs `clock.exe --smoke-test`. The latter opens briefly and
 must exit successfully within 15 seconds. It does not install anything.
 
+Release tests disable pytest's cache provider to avoid unnecessary cache writes
+inside synchronized working copies. Audio adapter tests mock file availability
+and playback rather than creating temporary WAV files; they require no pytest
+temporary directory and produce no sound.
+
 `deploy.ps1` runs the build and then produces:
 
 - `dist/clock/clock.exe` and its `_internal/` dependencies.
