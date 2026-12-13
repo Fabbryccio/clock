@@ -7,24 +7,25 @@ The native window frame appears while interacting and hides automatically when i
 Right-click the clock, or press **Shift+F10** while it has focus, to access
 **Always on top**, **Keep frame visible**, and **Exit**. Preferences reset on launch.
 
-## Try the development candidate
+## Download for Windows 11 x64
 
-Build outputs are generated locally under `dist/releases/0.1.1/`:
+Release: [Clock v0.1.2](https://github.com/Fabbryccio/clock/releases/tag/v0.1.2).
 
-- Run `clock-0.1.1-windows-x64-setup.exe` for per-user installation, or
-- extract `clock-0.1.1-windows-x64.zip` and open `clock/clock.exe`.
+- **[Download the Windows installer](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/clock-0.1.2-windows-x64-setup.exe)** for per-user installation.
+- [Download the portable ZIP](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/clock-0.1.2-windows-x64.zip), extract the entire archive, and open `clock/clock.exe`.
+- [Download SHA-256 checksums](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/SHA256SUMS.txt) to verify the installer and ZIP.
 
 Python is not required on the target machine. Keep the complete extracted folder,
 including `_internal/`. The installer creates a Start menu shortcut and offers an
 optional desktop shortcut. Installation and normal use do not require admin rights.
-This candidate is unsigned and is intended for local acceptance testing.
+The installer is unsigned.
 
 ## Build the executable, ZIP, and installer
 
 From the repository root in PowerShell, run:
 
 ```powershell
-.\scripts\deploy.ps1 -Version 0.1.1
+.\scripts\deploy.ps1 -Version 0.1.2
 ```
 
 **You do not need to run the development setup below first.** The deploy script
@@ -47,7 +48,7 @@ ignored by Git and will not be included in a fresh clone. On another computer,
 provide the prerequisites on PATH or pass their real executable paths explicitly:
 
 ```powershell
-.\scripts\deploy.ps1 -Version 0.1.1 -Python 'C:\actual\path\python.exe' -Iscc 'C:\actual\path\ISCC.exe'
+.\scripts\deploy.ps1 -Version 0.1.2 -Python 'C:\actual\path\python.exe' -Iscc 'C:\actual\path\ISCC.exe'
 ```
 
 Replace the example paths with the installed tool locations. The script does not
@@ -62,9 +63,9 @@ dist/
 │   ├── clock.exe
 │   └── _internal/
 └── releases/
-    └── 0.1.1/
-        ├── clock-0.1.1-windows-x64.zip
-        ├── clock-0.1.1-windows-x64-setup.exe
+    └── 0.1.2/
+        ├── clock-0.1.2-windows-x64.zip
+        ├── clock-0.1.2-windows-x64-setup.exe
         └── SHA256SUMS.txt
 ```
 
@@ -87,7 +88,7 @@ handles its own dependency installation and test run automatically.
 - [Specification](specs/spec.md)
 - [Development, tools, architecture, and documentation](docs/development.md)
 - [Windows acceptance checklist](docs/validation/windows-checklist.md)
-- [Validation status](docs/validation/0.1.1.md)
+- [Validation report for v0.1.1](docs/validation/0.1.1.md)
 
 ## License
 
