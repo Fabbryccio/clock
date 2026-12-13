@@ -1,0 +1,15 @@
+PROJECT_NAME           = "Clock"
+PROJECT_BRIEF          = "Classic analog clock for Windows 11 x64"
+OUTPUT_DIRECTORY       = docs/_build
+INPUT                  = src/clock
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+OPTIMIZE_OUTPUT_JAVA   = YES
+PYTHON_DOCSTRING       = NO
+OUTPUT_LANGUAGE        = English
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES

@@ -1,2 +1,94 @@
-# clock
-Clock face windows application
+# Clock
+
+A classic analog wall clock for **Windows 11 x64**, written in Python and PySide6.
+White dial, black numerals and hands, red second hand, and scalable vector drawing.
+The native window frame appears while interacting and hides automatically when idle.
+
+Right-click the clock, or press **Shift+F10** while it has focus, to access
+**Always on top**, **Keep frame visible**, and **Exit**. Preferences reset on launch.
+
+## Try the development candidate
+
+Build outputs are generated locally under `dist/releases/0.1.1/`:
+
+- Run `clock-0.1.1-windows-x64-setup.exe` for per-user installation, or
+- extract `clock-0.1.1-windows-x64.zip` and open `clock/clock.exe`.
+
+Python is not required on the target machine. Keep the complete extracted folder,
+including `_internal/`. The installer creates a Start menu shortcut and offers an
+optional desktop shortcut. Installation and normal use do not require admin rights.
+This candidate is unsigned and is intended for local acceptance testing.
+
+## Build the executable, ZIP, and installer
+
+From the repository root in PowerShell, run:
+
+```powershell
+.\scripts\deploy.ps1 -Version 0.1.1
+```
+
+**You do not need to run the development setup below first.** The deploy script
+creates or reuses `.venv-build/`, installs pinned dependencies, runs the tests,
+builds the executable, verifies packaged startup, and generates the ZIP, installer,
+and SHA-256 checksums. It does not publish or install the application.
+
+The prerequisites must already be available on the build computer:
+
+- **Python 3.15.3 x64:** the script uses `.venv/Scripts/python.exe` if present,
+  otherwise `python` on PATH. An existing `.venv` is optional; its dependencies
+  do not need to be installed manually for deployment.
+- **Inno Setup 7.1.1:** the script uses `.tools/inno/ISCC.exe` if present,
+  otherwise `ISCC.exe` on PATH. The compiler is required because deployment also
+  generates the installer.
+- Network access to obtain pinned Python packages during initial environment setup.
+
+Both local tool paths are already present in the prepared working copy. They are
+ignored by Git and will not be included in a fresh clone. On another computer,
+provide the prerequisites on PATH or pass their real executable paths explicitly:
+
+```powershell
+.\scripts\deploy.ps1 -Version 0.1.1 -Python 'C:\actual\path\python.exe' -Iscc 'C:\actual\path\ISCC.exe'
+```
+
+Replace the example paths with the installed tool locations. The script does not
+download or install Python or Inno Setup itself. The supplied release version must
+match `__version__` in `src/clock/__init__.py`.
+
+Outputs:
+
+```text
+dist/
+├── clock/
+│   ├── clock.exe
+│   └── _internal/
+└── releases/
+    └── 0.1.1/
+        ├── clock-0.1.1-windows-x64.zip
+        ├── clock-0.1.1-windows-x64-setup.exe
+        └── SHA256SUMS.txt
+```
+
+## Run and test from source (optional for deployment)
+
+Use Python **3.15.3 x64** on Windows to prepare a development environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements/build.txt
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python.exe -m clock
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+`python -m clock` opens the application. Close it before continuing to the next
+command. These steps are useful for editing and testing source code; deployment
+handles its own dependency installation and test run automatically.
+
+- [Specification](specs/spec.md)
+- [Development, tools, architecture, and documentation](docs/development.md)
+- [Windows acceptance checklist](docs/validation/windows-checklist.md)
+- [Validation status](docs/validation/0.1.1.md)
+
+Source code and dependencies retain their respective ownership. The owner has not
+yet selected a license for this project's source. Third-party notices and license
+texts are included in generated packages; see [third-party notices](third_party/licenses/NOTICE.md).
