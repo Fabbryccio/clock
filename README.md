@@ -22,11 +22,11 @@ shortcut. Volume and mute are controlled through Windows.
 
 ## Download for Windows 11 x64
 
-Release: [Clock v0.1.2](https://github.com/Fabbryccio/clock/releases/tag/v0.1.2).
+Release: [Clock v0.2.0](https://github.com/Fabbryccio/clock/releases/tag/v0.2.0).
 
-- **[Download the Windows installer](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/clock-0.1.2-windows-x64-setup.exe)** for per-user installation.
-- [Download the portable ZIP](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/clock-0.1.2-windows-x64.zip), extract the entire archive, and open `clock/clock.exe`.
-- [Download SHA-256 checksums](https://github.com/Fabbryccio/clock/releases/download/v0.1.2/SHA256SUMS.txt) to verify the installer and ZIP.
+- **[Download the Windows installer](https://github.com/Fabbryccio/clock/releases/download/v0.2.0/clock-0.2.0-windows-x64-setup.exe)** for per-user installation.
+- [Download the portable ZIP](https://github.com/Fabbryccio/clock/releases/download/v0.2.0/clock-0.2.0-windows-x64.zip), extract the entire archive, and open `clock/clock.exe`.
+- [Download SHA-256 checksums](https://github.com/Fabbryccio/clock/releases/download/v0.2.0/SHA256SUMS.txt) to verify the installer and ZIP.
 
 Python is not required on the target machine. Keep the complete extracted folder,
 including `_internal/`. The installer creates a Start menu shortcut and offers an
@@ -38,7 +38,7 @@ The installer is unsigned.
 From the repository root in PowerShell, run:
 
 ```powershell
-.\scripts\deploy.ps1 -Version 0.1.2
+.\scripts\deploy.ps1 -Version 0.2.0
 ```
 
 **You do not need to run the development setup below first.** The deploy script
@@ -61,7 +61,7 @@ ignored by Git and will not be included in a fresh clone. On another computer,
 provide the prerequisites on PATH or pass their real executable paths explicitly:
 
 ```powershell
-.\scripts\deploy.ps1 -Version 0.1.2 -Python 'C:\actual\path\python.exe' -Iscc 'C:\actual\path\ISCC.exe'
+.\scripts\deploy.ps1 -Version 0.2.0 -Python 'C:\actual\path\python.exe' -Iscc 'C:\actual\path\ISCC.exe'
 ```
 
 Replace the example paths with the installed tool locations. The script does not
@@ -76,9 +76,9 @@ dist/
 │   ├── clock.exe
 │   └── _internal/
 └── releases/
-    └── 0.1.2/
-        ├── clock-0.1.2-windows-x64.zip
-        ├── clock-0.1.2-windows-x64-setup.exe
+    └── 0.2.0/
+        ├── clock-0.2.0-windows-x64.zip
+        ├── clock-0.2.0-windows-x64-setup.exe
         └── SHA256SUMS.txt
 ```
 
