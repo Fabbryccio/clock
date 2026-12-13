@@ -122,7 +122,7 @@ the pointer, so an occluding window does not trigger the frame behind it.
 One 100 ms Qt timer reads the current local time once, updates angles only when
 needed, and evaluates frame visibility. Hiding waits at least 500 ms after exit;
 the polling cadence can add up to roughly 100 ms. Menus, native move/resize, and
-the explicit preference hold the frame visible. An inaccessible input desktop
+the duration popup, and the explicit preference hold the frame visible. An inaccessible input desktop
 is treated as no hover instead of crashing the clock.
 
 The circular region uses integer physical pixels. The dial itself is antialiased
@@ -130,6 +130,36 @@ vector drawing, but the outer clipping boundary is a native region. Inspect its
 edge at all required scales. There is no custom title-bar imitation or alpha
 layered-window switch. Multi-monitor DPI behavior, native shadows, focus, and
 visual smoothness remain part of the user's final acceptance checklist.
+
+## Timer implementation
+
+The Timer requirements are defined in [feature-timer-spec.md](../specs/feature-timer-spec.md).
+`Countdown` contains the single-timer state machine and receives a replaceable
+elapsed-time source. `AwakeTimeSource` reads Windows `QueryUnbiasedInterruptTime`,
+so wall-clock edits have no effect and sleep/hibernation do not consume the
+countdown or notification timeout. The existing 100 ms UI timer samples this
+state without maintaining time by counting callbacks.
+
+`TimerDialog.open()` is window-modal and asynchronous, keeping updates running
+without a nested blocking dialog execution. Validation occurs only on OK/Enter;
+canceling never commits a new duration. Opening a dialog holds the native frame.
+Completion closes an existing menu or input dialog before starting the alert.
+
+`AlarmSound` resolves `Alarm01.wav` from the Windows installation directory and
+uses asynchronous `winsound.PlaySound` looping, with no default-sound fallback
+and no bundled sound asset. Missing/unavailable audio does not block the visual
+alert. Playback is stopped on dismissal, exit, and suspend; resume restarts it
+only if notification time remains. No audio or worker process is launched.
+
+Notification restoration uses `ShowWindow(SW_SHOWNOACTIVATE)` followed by
+`SetWindowPos` with `SWP_NOACTIVATE`. The temporary topmost state is independent
+of the user's preference and is removed when the alert ends. Manual minimization
+dismisses the alert. There are no wake timers or taskbar attention requests.
+
+Timer tests inject elapsed awake time and silent audio doubles; they do not
+change system time or suspend the machine. Real sleep, hibernation, sound-device
+behavior, and full-screen limitations still require the Windows manual checks
+in [the Timer validation report](validation/feature-timer.md).
 
 ## Repository and release hygiene
 

@@ -8,14 +8,18 @@ from PySide6.QtGui import QColor, QFont, QFontMetricsF, QIcon, QPainter, QPen, Q
 from clock.angles import HandAngles
 
 OUTER_RIM_COLOR = "#161616"
+SECOND_HAND_COLOR = "#C81022"
 
 
-def draw_clock(painter: QPainter, bounds: QRectF, angles: HandAngles) -> None:
+def draw_clock(painter: QPainter, bounds: QRectF, angles: HandAngles,
+               remaining_minutes: int | None = None, gold: bool = False) -> None:
     """Draw a dial in a centered 894-unit coordinate system.
 
     @param painter Active painter owned by the caller.
     @param bounds Available logical rectangle.
     @param angles Clockwise hand angles measured from twelve o'clock.
+    @param remaining_minutes Timer text; None omits the text.
+    @param gold Whether the notification is in its gold background phase.
     """
     painter.save()
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -27,7 +31,7 @@ def draw_clock(painter: QPainter, bounds: QRectF, angles: HandAngles) -> None:
     painter.setPen(Qt.PenStyle.NoPen)
     painter.setBrush(QColor(OUTER_RIM_COLOR))
     painter.drawEllipse(QPointF(447, 447), 445, 445)
-    painter.setBrush(Qt.GlobalColor.white)
+    painter.setBrush(QColor("#FFD700") if gold else Qt.GlobalColor.white)
     painter.drawEllipse(QPointF(447, 447), 413, 413)
     for index in range(60):
         painter.save()
@@ -48,10 +52,18 @@ def draw_clock(painter: QPainter, bounds: QRectF, angles: HandAngles) -> None:
         text = str(number)
         ink = metrics.tightBoundingRect(text)
         painter.drawText(center - ink.center(), text)
+    if remaining_minutes is not None:
+        timer_font = QFont("Arial")
+        timer_font.setPixelSize(63)
+        painter.setFont(timer_font)
+        painter.setPen(QColor(SECOND_HAND_COLOR))
+        text = str(remaining_minutes)
+        ink = QFontMetricsF(timer_font).tightBoundingRect(text)
+        painter.drawText(QPointF(447, 447 + 311 / 2) - ink.center(), text)
     for angle, length, tail, width, color in (
         (angles.hours, 256, 60, 18, "#231f20"),
         (angles.minutes, 335, 63, 18, "#231f20"),
-        (angles.seconds, 300, 123, 5, "#C81022"),
+        (angles.seconds, 300, 123, 5, SECOND_HAND_COLOR),
     ):
         painter.save()
         painter.translate(447, 447)

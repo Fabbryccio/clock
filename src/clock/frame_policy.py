@@ -9,6 +9,7 @@ class FramePolicy:
 
     keep_visible: bool = False
     menu_open: bool = False
+    dialog_open: bool = False
     moving: bool = False
     visible: bool = False
     hide_at: float | None = None
@@ -20,7 +21,7 @@ class FramePolicy:
         @param hovered Whether this window is under the pointer.
         @return Whether the native frame must be visible.
         """
-        if hovered or self.keep_visible or self.menu_open or self.moving:
+        if hovered or self.keep_visible or self.menu_open or self.dialog_open or self.moving:
             self.visible = True
             self.hide_at = None
         elif self.visible:
